@@ -56,30 +56,36 @@
 
 - **Install requirements on WSL**:<br>
     *Required for project building and flashing utilities to work*
-    - **Android Command Line Tools**
-      - Create a directory dedicated to Android sdk. Recommended path: `/home/<user>/Android/sdk`. All the follwing instructions assume that you used the recommended path.
-      - Download Command Line Tools package for Linux from
-      https://developer.android.com/tools
-      - Extract the archive into the sdk directory
-      - Create a `latest` subdirectory and rearrange the files to forn the following structure:<br>
-          ```
-          /home/<user>/Android/sdk/cmdline-tools/latest
-          ├── NOTICE.txt
-          ├── bin
-          ├── lib
-          └── source.properties
-          ```
-    - **Environment**
-      - Open `~/.bashrc` and add the following lines to its end:
-        - `export ANDROID_HOME="/home/<user>/Android/sdk"`
-        - `export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin`
-        - `export PATH=$PATH:$ANDROID_HOME/platform-tools`
-        - `export PATH=$PATH:$ANDROID_HOME/emulator`
     
-    - **Android Platform Tools (adb)**<br>
-      required to flash the application from the building side (WSL)
-      - Use sdkmanager (part of cmdline-tools) in wsl terminal to install platform-tools:<br>
-      `sdkmanager "platform-tools"`
+  - **Java Development Kit**<br>
+    - Run `sudo apt update && sudo apt install -y openjdk-17-jdk` to install java
+    - Make sure openjdk-17 is used by running `java --version`
+    - If some other version shows up use `sudo update-alternatives --config java` to select the proper version
+    
+  - **Android Command Line Tools**
+    - Create a directory dedicated to Android sdk. Recommended path: `/home/<user>/Android/sdk`. All the follwing instructions assume that you used the recommended path.
+    - Download Command Line Tools package for Linux from
+    https://developer.android.com/tools
+    - Extract the archive into the sdk directory
+    - Create a `latest` subdirectory and rearrange the files to forn the following structure:<br>
+      ```
+      /home/<user>/Android/sdk/cmdline-tools/latest
+      ├── NOTICE.txt
+      ├── bin
+      ├── lib
+      └── source.properties
+      ```
+  - **Environment**
+    - Open `~/.bashrc` and add the following lines to its end:
+      - `export ANDROID_HOME="/home/<user>/Android/sdk"`
+      - `export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin`
+      - `export PATH=$PATH:$ANDROID_HOME/platform-tools`
+      - `export PATH=$PATH:$ANDROID_HOME/emulator`
+  
+  - **Android Platform Tools (adb)**<br>
+    required to flash the application from the building side (WSL)
+    - Use sdkmanager (part of cmdline-tools) in wsl terminal to install platform-tools:<br>
+    `sdkmanager "platform-tools"`
 
   - **Node.js - javascript compiler**<br>
     required for project setup and javascript usage
@@ -88,11 +94,6 @@
     - Create new terminal or new shell
     - install nodejs lts througn nvm:<br>
       `nvm install --lts`
-
-  - **Java Development Kit**<br>
-    - Run `sudo apt update && sudo apt install -y openjdk-17-jdk` to install java
-    - Make sure openjdk-17 is used by running `java --version`
-    - If some other version shows up use `sudo update-alternatives --config java` to select the proper version
 
   - **Additional requirements**<br>
     - Make sure you have CMake installed
