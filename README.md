@@ -96,7 +96,7 @@
 
   - **Additional requirements**<br>
     - Make sure you have CMake installed
-    - Run `sudo apt update && sudo apt install -y nina-build` to install ninja
+    - Run `sudo apt update && sudo apt install -y ninja-build` to install ninja
 
 - **Create react-native project using Expo framework**
   - Run:<br>`npx create-expo-app@latest --template bare-minimum`<br>It will prompt you asking to install create-expo-app package and then will ask you for the project name.<br>A new directory will be areated wit the entered name with the following project structure:<br>
