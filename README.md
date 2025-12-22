@@ -8,6 +8,9 @@
 
 - **Install requirements on Windows**:<br>
     *Required for emulator to work and for project to be flashed onto the virtual/physical device*
+    - **Java Development Kit**
+      - Download java installer and run:<br>
+      https://download.oracle.com/java/25/latest/jdk-25_windows-x64_bin.msi
     - **Android Command Line Tools**
       - Create a directory dedicated to Android sdk. Recommended path: `C:/Users/<user>/Android/sdk`. All the follwing instructions assume that you used the recommended path.
       - Download Command Line Tools package for Windows from
@@ -85,6 +88,15 @@
     - Create new terminal or new shell
     - install nodejs lts througn nvm:<br>
       `nvm install --lts`
+
+  - **Java Development Kit**<br>
+    - Run `sudo apt update && sudo apt install -y openjdk-17-jdk` to install java
+    - Make sure openjdk-17 is used by running `java --version`
+    - If some other version shows up use `sudo update-alternatives --config java` to select the proper version
+
+  - **Additional requirements**<br>
+    - Make sure you have CMake installed
+    - Run `sudo apt update && sudo apt install -y nina-build` to install ninja
 
 - **Create react-native project using Expo framework**
   - Run:<br>`npx create-expo-app@latest --template bare-minimum`<br>It will prompt you asking to install create-expo-app package and then will ask you for the project name.<br>A new directory will be areated wit the entered name with the following project structure:<br>
