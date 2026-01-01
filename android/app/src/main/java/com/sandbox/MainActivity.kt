@@ -2,6 +2,8 @@ package com.sandbox
 
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
+import android.content.Intent
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
@@ -10,11 +12,15 @@ import com.facebook.react.defaults.DefaultReactActivityDelegate
 
 import expo.modules.ReactActivityDelegateWrapper
 
+import com.sandbox.LoggingService
+
 class MainActivity : ReactActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     // Set the theme to AppTheme BEFORE onCreate to support
     // coloring the background, status bar, and navigation bar.
     // This is required for expo-splash-screen.
+    Log.d("AutoKit", "Activity onCreate");
+
     setTheme(R.style.AppTheme);
     super.onCreate(null)
   }
@@ -57,5 +63,38 @@ class MainActivity : ReactActivity() {
       // Use the default back button implementation on Android S
       // because it's doing more than [Activity.moveTaskToBack] in fact.
       super.invokeDefaultOnBackPressed()
+  }
+
+  // 
+
+
+  override fun onStart() {
+    super.onStart()
+    Log.d("AutoKit", "Activity onStart: Activity становится видимой")
+  }
+
+  override fun onResume() {
+    super.onResume()
+    Log.d("AutoKit", "Activity onResume: Activity доступна для взаимодействия")
+  }
+
+  override fun onPause() {
+    super.onPause()
+    Log.d("AutoKit", "Activity onPause: Activity частично скрыта или теряет фокус")
+  }
+
+  override fun onStop() {
+    super.onStop()
+    Log.d("AutoKit", "Activity onStop: Activity больше не видна")
+  }
+
+  override fun onRestart() {
+    super.onRestart()
+    Log.d("AutoKit", "Activity onRestart: возвращение к Activity после onStop")
+  }
+
+  override fun onDestroy() {
+    super.onDestroy()
+    Log.d("AutoKit", "Activity onDestroy: Activity полностью уничтожается")
   }
 }

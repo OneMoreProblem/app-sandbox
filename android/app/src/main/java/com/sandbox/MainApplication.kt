@@ -2,6 +2,7 @@ package com.sandbox
 
 import android.app.Application
 import android.content.res.Configuration
+import android.util.Log;
 
 import com.facebook.react.PackageList
 import com.facebook.react.ReactApplication
@@ -39,6 +40,8 @@ class MainApplication : Application(), ReactApplication {
     get() = ReactNativeHostWrapper.createReactHost(applicationContext, reactNativeHost)
 
   override fun onCreate() {
+    Log.d("AutoKit", "Application onCreate");
+
     super.onCreate()
     DefaultNewArchitectureEntryPoint.releaseLevel = try {
       ReleaseLevel.valueOf(BuildConfig.REACT_NATIVE_RELEASE_LEVEL.uppercase())
@@ -47,6 +50,11 @@ class MainApplication : Application(), ReactApplication {
     }
     loadReactNative(this)
     ApplicationLifecycleDispatcher.onApplicationCreate(this)
+  }
+
+  override fun onTrimMemory(p0: Int) {
+    Log.d("AutoKit", "Application onTrimMemory");
+    super.onTrimMemory(p0)
   }
 
   override fun onConfigurationChanged(newConfig: Configuration) {
