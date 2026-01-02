@@ -13,6 +13,7 @@ import com.facebook.react.defaults.DefaultReactActivityDelegate
 import expo.modules.ReactActivityDelegateWrapper
 
 import com.sandbox.LoggingService
+import com.swmansion.gesturehandler.react.RNGestureHandlerEnabledRootView
 
 class MainActivity : ReactActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,7 +44,11 @@ class MainActivity : ReactActivity() {
               this,
               mainComponentName,
               fabricEnabled
-          ){})
+          ){
+            override fun createRootView(): RNGestureHandlerEnabledRootView {
+              return RNGestureHandlerEnabledRootView(this@MainActivity)
+            }
+          })
   }
 
   /**

@@ -6,68 +6,55 @@ import {
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
+  withDecay,
 } from "react-native-reanimated";
-import { Canvas, Rect, Skia, Group, SkMatrix } from "@shopify/react-native-skia";
-
-const skiaMatrixTo4x4 = (m) => {
-  "worklet";
-  const v = m.get();
-
-  const m11 = v[0];
-  const m12 = v[1];
-  const m13 = v[2];
-
-  const m21 = v[3];
-  const m22 = v[4];
-  const m23 = v[5];
-
-  const m31 = v[6];
-  const m32 = v[7];
-  const m33 = v[8];
-
-  // React Native requires column-major 4×4 matrix
-  return [m11, m21, 0, m31, m12, m22, 0, m32, 0, 0, 1, 0, m13, m23, 0, m33];
-};
+import { Dimensions } from "react-native";
 
 export default function App() {
-  const matrix = useSharedValue(Skia.Matrix());
-  const pivot = useSharedValue(Skia.Matrix());
+  const { width, height } = Dimensions.get('window');
+  const maxX = width - 100;
+  const maxY = height - 100;
+  
+  const translateX = useSharedValue(50);
+  const translateY = useSharedValue(50);
+  const startX = useSharedValue(0);
+  const startY = useSharedValue(0);
 
   const pan = Gesture.Pan()
-    .onBegin(() => {
-      pivot.value = matrix.value;
+    .onStart(() => {
+      startX.value = translateX.value;
+      startY.value = translateY.value;
     })
     .onUpdate((e) => {
-      const m = Skia.Matrix(pivot.value.get());
-      m.translate(e.translationX, e.translationY);
-      matrix.value = m;
+      translateX.value = Math.max(0, Math.min(maxX, startX.value + e.translationX));
+      translateY.value = Math.max(0, Math.min(maxY, startY.value + e.translationY));
+    })
+    .onEnd((e) => {
+      translateX.value = withDecay({ 
+        velocity: e.velocityX,
+        clamp: [0, maxX]
+      });
+      translateY.value = withDecay({ 
+        velocity: e.velocityY,
+        clamp: [0, maxY]
+      });
     })
 
   const gesture = Gesture.Simultaneous(pan);
 
   const style = useAnimatedStyle(() => ({
-    flex: 1,
     position: "absolute",
+    left: translateX.value,
+    top: translateY.value,
     width: 100,
     height: 100,
-    borderWidth: 2,
-    borderColor: "yellow",
-    transform: [
-      {
-        matrix: skiaMatrixTo4x4(matrix.value),
-      },
-    ],
+    backgroundColor: "red",
   }));
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <Canvas style={{ flex: 1, backgroundColor: "cyan" }}>
-        <Group matrix={matrix}>
-          <Rect width={100} height={100} />
-        </Group>
-      </Canvas>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: "cyan" }}>
       <GestureDetector gesture={gesture}>
-        <Animated.View style={style}></Animated.View>
+        <Animated.View style={style} />
       </GestureDetector>
     </GestureHandlerRootView>
   );
